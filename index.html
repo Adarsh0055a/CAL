@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Financial Calculator - FY 2025-26</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .tabs {
+            display: flex;
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 6px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            min-width: 140px;
+        }
+
+        .tab.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #374151;
+            color: #e2e8f0;
+        }
+
+        .calculator {
+            display: none;
+        }
+
+        .calculator.active {
+            display: block;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #374151;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-description {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: #111111;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #2d2d2d;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            background: #0a0a0a;
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #374151;
+            color: #e2e8f0;
+            font-size: 0.8rem;
+            padding: 8px 12px;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            font-size: 0.8rem;
+            padding: 8px 12px;
+        }
+
+        .switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 24px;
+            background: #374151;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle.active {
+            background: #3b82f6;
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+
+        .toggle.active::after {
+            transform: translateX(24px);
+        }
+
+        .results {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #374151;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #94a3b8;
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .result-value.negative {
+            color: #ef4444;
+        }
+
+        .result-value.positive {
+            color: #10b981;
+        }
+
+        .highlight-result {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #3b82f6;
+        }
+
+        .highlight-result .result-item {
+            border-bottom: none;
+            font-size: 1.1rem;
+        }
+
+        .component-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .component-row input:first-child {
+            flex: 2;
+        }
+
+        .component-row input:last-child {
+            flex: 1;
+        }
+
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .info-box p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: #111111;
+            border-radius: 8px;
+            border: 1px solid #2d2d2d;
+        }
+
+        .projection-tabs {
+            display: flex;
+            background: #0a0a0a;
+            border-radius: 6px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .projection-tab {
+            flex: 1;
+            padding: 8px 16px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .projection-tab.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .year-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .year-table th,
+        .year-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #374151;
+        }
+
+        .year-table th {
+            background: #1a1a1a;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .year-table td {
+            color: #e2e8f0;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇮🇳 Indian Financial Calculator</h1>
+            <p>Comprehensive tax, salary, gratuity & mutual fund calculators for FY 2025-26</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showCalculator('income-tax')">Income Tax</button>
+            <button class="tab" onclick="showCalculator('salary')">In-Hand Salary</button>
+            <button class="tab" onclick="showCalculator('gratuity')">Gratuity</button>
+            <button class="tab" onclick="showCalculator('mutual-fund')">Mutual Fund</button>
+        </div>
+
+        <!-- Income Tax Calculator -->
+        <div id="income-tax" class="calculator active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20m8-9-4 4-4-4m-8 0 4 4 4-4"/>
+                        </svg>
+                        Income Tax Calculator - FY 2025-26
+                    </h2>
+                    <p class="card-description">Calculate your income tax with comprehensive deductions under both new and old tax regimes</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-section">
+                        <h3 class="section-title">Income Details</h3>
+                        <div class="form-group">
+                            <label for="annual-ctc">Annual CTC (₹)</label>
+                            <input type="number" id="annual-ctc" placeholder="Enter your annual CTC">
+                        </div>
+                        <div class="form-group">
+                            <label for="tax-regime">Tax Regime</label>
+                            <select id="tax-regime">
+                                <option value="new">New Tax Regime (₹75K Std Deduction)</option>
+                                <option value="old">Old Tax Regime (₹50K Std Deduction)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="employee-pf">Employee PF (₹)</label>
+                            <input type="number" id="employee-pf" placeholder="Annual Employee PF">
+                        </div>
+                        <div class="form-group">
+                            <label for="voluntary-pf">Voluntary PF (₹)</label>
+                            <input type="number" id="voluntary-pf" placeholder="Additional PF contribution">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Deductions (Old Regime)</h3>
+                        <div class="form-group">
+                            <label for="section-80c">Section 80C (₹)</label>
+                            <input type="number" id="section-80c" placeholder="EPF, PPF, ELSS (Max ₹1.5L)">
+                        </div>
+                        <div class="form-group">
+                            <label for="section-80d">Section 80D (₹)</label>
+                            <input type="number" id="section-80d" placeholder="Health Insurance (Max ₹25K)">
+                        </div>
+                        <div class="form-group">
+                            <label for="section-80e">Section 80E (₹)</label>
+                            <input type="number" id="section-80e" placeholder="Education Loan Interest">
+                        </div>
+                        <div class="form-group">
+                            <label for="home-loan">Home Loan Interest (₹)</label>
+                            <input type="number" id="home-loan" placeholder="Interest (Max ₹2L)">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="calculateIncomeTax()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h18v18H3z"/>
+                        <path d="M12 8v8"/>
+                        <path d="M8 12h8"/>
+                    </svg>
+                    Calculate Income Tax
+                </button>
+
+                <div id="tax-results" class="results">
+                    <div class="result-grid">
+                        <div class="form-section">
+                            <h3 class="section-title">Income Breakdown</h3>
+                            <div id="income-breakdown"></div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="section-title">Tax Calculation</h3>
+                            <div id="tax-calculation"></div>
+                        </div>
+                    </div>
+                    <div class="highlight-result">
+                        <div class="result-item">
+                            <span class="result-label">Net Monthly Income:</span>
+                            <span id="net-monthly" class="result-value positive">₹0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Net Annual Income:</span>
+                            <span id="net-annual" class="result-value positive">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- In-Hand Salary Calculator -->
+        <div id="salary" class="calculator">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        In-Hand Salary Calculator - FY 2025-26
+                    </h2>
+                    <p class="card-description">Calculate your take-home salary from CTC with detailed breakdown</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-section">
+                        <h3 class="section-title">CTC Details</h3>
+                        <div class="form-group">
+                            <label for="salary-ctc">Annual CTC (Optional)</label>
+                            <input type="number" id="salary-ctc" placeholder="Enter total CTC or use components below">
+                        </div>
+                        
+                        <h4 style="margin: 20px 0 10px 0; color: #ffffff;">Salary Components</h4>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <span style="color: #e2e8f0;">Break down your CTC</span>
+                            <button class="btn btn-secondary" onclick="addSalaryComponent()">+ Add Component</button>
+                        </div>
+                        <div id="salary-components">
+                            <div class="component-row">
+                                <input type="text" placeholder="Basic Salary" value="Basic Salary">
+                                <input type="number" placeholder="Amount">
+                                <button class="btn btn-danger" onclick="removeSalaryComponent(this)">×</button>
+                            </div>
+                            <div class="component-row">
+                                <input type="text" placeholder="HRA" value="HRA">
+                                <input type="number" placeholder="Amount">
+                                <button class="btn btn-danger" onclick="removeSalaryComponent(this)">×</button>
+                            </div>
+                            <div class="component-row">
+                                <input type="text" placeholder="Special Allowance" value="Special Allowance">
+                                <input type="number" placeholder="Amount">
+                                <button class="btn btn-danger" onclick="removeSalaryComponent(this)">×</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prof-tax">Professional Tax (Annual)</label>
+                            <input type="number" id="prof-tax" value="2500" placeholder="Professional tax">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Options</h3>
+                        <div class="switch">
+                            <label>Include PF in CTC</label>
+                            <div class="toggle active" onclick="toggleSwitch(this)" data-field="pf-included"></div>
+                        </div>
+                        <div class="switch">
+                            <label>Include Gratuity in CTC</label>
+                            <div class="toggle active" onclick="toggleSwitch(this)" data-field="gratuity-included"></div>
+                        </div>
+                        <div class="switch">
+                            <label>Include NPS in CTC</label>
+                            <div class="toggle" onclick="toggleSwitch(this)" data-field="nps-included"></div>
+                        </div>
+                        
+                        <div class="info-box">
+                            <p><strong>Tax Regime:</strong> New Tax Regime (FY 2025-26)</p>
+                            <p><strong>Standard Deduction:</strong> ₹75,000</p>
+                            <p><strong>PF Limit:</strong> ₹1,80,000 annually</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="calculateSalary()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h18v18H3z"/>
+                        <path d="M12 8v8"/>
+                        <path d="M8 12h8"/>
+                    </svg>
+                    Calculate Take-Home Salary
+                </button>
+
+                <div id="salary-results" class="results">
+                    <div class="result-grid">
+                        <div class="form-section">
+                            <h3 class="section-title">Salary Breakdown</h3>
+                            <div id="salary-breakdown"></div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="section-title">Deductions</h3>
+                            <div id="salary-deductions"></div>
+                        </div>
+                    </div>
+                    <div class="highlight-result">
+                        <div class="result-item">
+                            <span class="result-label">Monthly Take-Home:</span>
+                            <span id="monthly-take-home" class="result-value positive">₹0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Annual Take-Home:</span>
+                            <span id="annual-take-home" class="result-value positive">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gratuity Calculator -->
+        <div id="gratuity" class="calculator">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Gratuity Calculator - Payment of Gratuity Act 1972
+                    </h2>
+                    <p class="card-description">Calculate gratuity amount and future projections based on Indian labor laws</p>
+                </div>
+
+                <div class="projection-tabs">
+                    <button class="projection-tab active" onclick="showGratuityTab('current')">Current Calculation</button>
+                    <button class="projection-tab" onclick="showGratuityTab('projection')">Future Projection</button>
+                </div>
+
+                <div id="current-gratuity" class="gratuity-tab">
+                    <div class="form-row">
+                        <div class="form-section">
+                            <h3 class="section-title">Current Details</h3>
+                            <div class="form-group">
+                                <label for="current-salary">Current Monthly Salary (₹)</label>
+                                <input type="number" id="current-salary" placeholder="Basic salary + DA">
+                            </div>
+                            <div class="form-group">
+                                <label for="service-years">Years of Service</label>
+                                <input type="number" id="service-years" placeholder="Completed years" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">Calculation Info</h3>
+                            <div class="info-box">
+                                <p><strong>Formula:</strong> (15 × Last Salary × Years of Service) ÷ 26</p>
+                                <p><strong>Eligibility:</strong> Minimum 5 years of service</p>
+                                <p><strong>Coverage:</strong> Organizations with 10+ employees</p>
+                                <p><strong>Maximum:</strong> ₹20 lakhs (as per amendment)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="calculateCurrentGratuity()">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3z"/>
+                            <path d="M12 8v8"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                        Calculate Current Gratuity
+                    </button>
+
+                    <div id="current-gratuity-results" class="results">
+                        <div class="highlight-result">
+                            <div class="result-item">
+                                <span class="result-label">Gratuity Amount:</span>
+                                <span id="current-gratuity-amount" class="result-value positive">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="projection-gratuity" class="gratuity-tab hidden">
+                    <div class="form-row">
+                        <div class="form-section">
+                            <h3 class="section-title">Projection Details</h3>
+                            <div class="form-group">
+                                <label for="proj-current-age">Current Age</label>
+                                <input type="number" id="proj-current-age" placeholder="Your current age">
+                            </div>
+                            <div class="form-group">
+                                <label for="proj-retirement-age">Retirement Age</label>
+                                <input type="number" id="proj-retirement-age" value="60" placeholder="Expected retirement age">
+                            </div>
+                            <div class="form-group">
+                                <label for="proj-current-salary">Current Monthly Salary (₹)</label>
+                                <input type="number" id="proj-current-salary" placeholder="Current basic + DA">
+                            </div>
+                            <div class="form-group">
+                                <label for="proj-service-years">Current Service Years</label>
+                                <input type="number" id="proj-service-years" placeholder="Years already served" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="annual-hike">Annual Salary Hike (%)</label>
+                                <input type="number" id="annual-hike" value="8" placeholder="Expected annual increment">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">Projection Summary</h3>
+                            <div id="projection-summary" class="info-box">
+                                <p>Enter your details to see gratuity projections</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="calculateGratuityProjection()">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3z"/>
+                            <path d="M12 8v8"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                        Calculate Gratuity Projections
+                    </button>
+
+                    <div id="projection-results" class="results">
+                        <div class="chart-container">
+                            <h3 class="section-title">Year-wise Projection</h3>
+                            <table class="year-table" id="projection-table">
+                                <thead>
+                                    <tr>
+                                        <th>Year</th>
+                                        <th>Age</th>
+                                        <th>Service Years</th>
+                                        <th>Annual Salary</th>
+                                        <th>Gratuity Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mutual Fund Calculator -->
+        <div id="mutual-fund" class="calculator">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                        Mutual Fund Returns Calculator
+                    </h2>
+                    <p class="card-description">Calculate SIP returns, lump sum investments, and goal-based planning</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-section">
+                        <h3 class="section-title">Investment Details</h3>
+                        <div class="form-group">
+                            <label for="investment-type">Investment Type</label>
+                            <select id="investment-type" onchange="toggleInvestmentFields()">
+                                <option value="sip">SIP (Systematic Investment Plan)</option>
+                                <option value="lumpsum">Lump Sum Investment</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="sip-amount-group">
+                            <label for="sip-amount">Monthly SIP Amount (₹)</label>
+                            <input type="number" id="sip-amount" placeholder="Monthly investment amount">
+                        </div>
+                        <div class="form-group hidden" id="lumpsum-amount-group">
+                            <label for="lumpsum-amount">Lump Sum Amount (₹)</label>
+                            <input type="number" id="lumpsum-amount" placeholder="One-time investment">
+                        </div>
+                        <div class="form-group">
+                            <label for="investment-period">Investment Period (Years)</label>
+                            <input type="number" id="investment-period" placeholder="Investment duration">
+                        </div>
+                        <div class="form-group">
+                            <label for="expected-return">Expected Annual Return (%)</label>
+                            <input type="number" id="expected-return" value="12" placeholder="Expected return rate" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Investment Info</h3>
+                        <div class="info-box">
+                            <p><strong>SIP Benefits:</strong> Rupee cost averaging, disciplined investing</p>
+                            <p><strong>Power of Compounding:</strong> Returns grow exponentially over time</p>
+                            <p><strong>Tax Benefits:</strong> ELSS funds offer 80C deduction</p>
+                            <p><strong>Historical Returns:</strong> Equity funds: 10-15%, Debt funds: 6-8%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="calculateMutualFund()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h18v18H3z"/>
+                        <path d="M12 8v8"/>
+                        <path d="M8 12h8"/>
+                    </svg>
+                    Calculate Returns
+                </button>
+
+                <div id="mutual-fund-results" class="results">
+                    <div class="result-grid">
+                        <div class="form-section">
+                            <h3 class="section-title">Investment Summary</h3>
+                            <div id="investment-summary"></div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="section-title">Returns Breakdown</h3>
+                            <div id="returns-breakdown"></div>
+                        </div>
+                    </div>
+                    <div class="highlight-result">
+                        <div class="result-item">
+                            <span class="result-label">Total Investment:</span>
+                            <span id="total-investment" class="result-value">₹0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Maturity Value:</span>
+                            <span id="maturity-value" class="result-value positive">₹0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Gains:</span>
+                            <span id="total-gains" class="result-value positive">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let salaryComponentCount = 3;
+
+        // Utility functions
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function formatNumber(num) {
+            return new Intl.NumberFormat('en-IN').format(num);
+        }
+
+        // Tab switching
+        function showCalculator(calcId) {
+            // Hide all calculators
+            document.querySelectorAll('.calculator').forEach(calc => {
+                calc.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected calculator
+            document.getElementById(calcId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Income Tax Calculator
+        function calculateIncomeTax() {
+            const annualCTC = parseFloat(document.getElementById('annual-ctc').value) || 0;
+            const taxRegime = document.getElementById('tax-regime').value;
+            const employeePF = parseFloat(document.getElementById('employee-pf').value) || 0;
+            const voluntaryPF = parseFloat(document.getElementById('voluntary-pf').value) || 0;
+            const section80C = parseFloat(document.getElementById('section-80c').value) || 0;
+            const section80D = parseFloat(document.getElementById('section-80d').value) || 0;
+            const section80E = parseFloat(document.getElementById('section-80e').value) || 0;
+            const homeLoan = parseFloat(document.getElementById('home-loan').value) || 0;
+
+            if (annualCTC <= 0) {
+                alert('Please enter a valid annual CTC');
+                return;
+            }
+
+            // Calculate taxable income
+            let grossIncome = annualCTC;
+            let totalDeductions = employeePF + voluntaryPF;
+            
+            // Standard deduction
+            let standardDeduction = taxRegime === 'new' ? 75000 : 50000;
+            totalDeductions += standardDeduction;
+
+            // Additional deductions for old regime
+            if (taxRegime === 'old') {
+                totalDeductions += Math.min(section80C, 150000);
+                totalDeductions += Math.min(section80D, 25000);
+                totalDeductions += section80E;
+                totalDeductions += Math.min(homeLoan, 200000);
+            }
+
+            let taxableIncome = Math.max(0, grossIncome - totalDeductions);
+            
+            // Calculate tax based on regime
+            let incomeTax = calculateTaxAmount(taxableIncome, taxRegime);
+            
+            // Add cess (4%)
+            incomeTax *= 1.04;
+            
+            let netIncome = grossIncome - incomeTax;
+
+            // Display results
+            displayIncomeBreakdown(grossIncome, totalDeductions, taxableIncome, standardDeduction, taxRegime);
+            displayTaxCalculation(taxableIncome, incomeTax, netIncome);
+            
+            document.getElementById('net-monthly').textContent = formatCurrency(netIncome / 12);
+            document.getElementById('net-annual').textContent = formatCurrency(netIncome);
+            
+            document.getElementById('tax-results').classList.add('show');
+        }
+
+        function calculateTaxAmount(taxableIncome, regime) {
+            let tax = 0;
+            
+            if (regime === 'new') {
+                // New tax regime slabs
+                if (taxableIncome > 300000) {
+                    tax += Math.min(taxableIncome - 300000, 400000) * 0.05;
+                }
+                if (taxableIncome > 700000) {
+                    tax += Math.min(taxableIncome - 700000, 300000) * 0.10;
+                }
+                if (taxableIncome > 1000000) {
+                    tax += Math.min(taxableIncome - 1000000, 200000) * 0.15;
+                }
+                if (taxableIncome > 1200000) {
+                    tax += Math.min(taxableIncome - 1200000, 300000) * 0.20;
+                }
+                if (taxableIncome > 1500000) {
+                    tax += (taxableIncome - 1500000) * 0.30;
+                }
+            } else {
+                // Old tax regime slabs
+                if (taxableIncome > 250000) {
+                    tax += Math.min(taxableIncome - 250000, 250000) * 0.05;
+                }
+                if (taxableIncome > 500000) {
+                    tax += Math.min(taxableIncome - 500000, 500000) * 0.20;
+                }
+                if (taxableIncome > 1000000) {
+                    tax += (taxableIncome - 1000000) * 0.30;
+                }
+            }
+            
+            return tax;
+        }
+
+        function displayIncomeBreakdown(gross, deductions, taxable, stdDeduction, regime) {
+            const breakdown = document.getElementById('income-breakdown');
+            breakdown.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">Gross Income:</span>
+                    <span class="result-value">${formatCurrency(gross)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Standard Deduction:</span>
+                    <span class="result-value negative">${formatCurrency(stdDeduction)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Deductions:</span>
+                    <span class="result-value negative">${formatCurrency(deductions)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Taxable Income:</span>
+                    <span class="result-value">${formatCurrency(taxable)}</span>
+                </div>
+            `;
+        }
+
+        function displayTaxCalculation(taxableIncome, tax, netIncome) {
+            const calculation = document.getElementById('tax-calculation');
+            calculation.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">Income Tax:</span>
+                    <span class="result-value negative">${formatCurrency(tax)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Effective Tax Rate:</span>
+                    <span class="result-value">${taxableIncome > 0 ? ((tax / taxableIncome) * 100).toFixed(2) : 0}%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Monthly Tax:</span>
+                    <span class="result-value negative">${formatCurrency(tax / 12)}</span>
+                </div>
+            `;
+        }
+
+        // Salary Calculator
+        function addSalaryComponent() {
+            const container = document.getElementById('salary-components');
+            const newRow = document.createElement('div');
+            newRow.className = 'component-row';
+            newRow.innerHTML = `
+                <input type="text" placeholder="Component name">
+                <input type="number" placeholder="Amount">
+                <button class="btn btn-danger" onclick="removeSalaryComponent(this)">×</button>
+            `;
+            container.appendChild(newRow);
+        }
+
+        function removeSalaryComponent(button) {
+            if (document.querySelectorAll('.component-row').length > 1) {
+                button.parentElement.remove();
+            }
+        }
+
+        function toggleSwitch(toggle) {
+            toggle.classList.toggle('active');
+        }
+
+        function calculateSalary() {
+            const annualCTC = parseFloat(document.getElementById('salary-ctc').value) || 0;
+            const professionalTax = parseFloat(document.getElementById('prof-tax').value) || 2500;
+            
+            // Get salary components
+            const componentRows = document.querySelectorAll('#salary-components .component-row');
+            let totalFromComponents = 0;
+            let components = [];
+            
+            componentRows.forEach(row => {
+                const name = row.querySelector('input[type="text"]').value;
+                const amount = parseFloat(row.querySelector('input[type="number"]').value) || 0;
+                if (name && amount > 0) {
+                    components.push({ name, amount });
+                    totalFromComponents += amount;
+                }
+            });
+
+            // Calculate total CTC
+            let totalCTC = annualCTC || totalFromComponents;
+            
+            if (totalCTC <= 0) {
+                alert('Please enter either annual CTC or salary components');
+                return;
+            }
+
+            // Calculate gross salary
+            let grossSalary = totalFromComponents || totalCTC;
+            
+            // Find basic salary for PF calculation
+            let basicSalary = 0;
+            const basicComponent = components.find(comp => 
+                comp.name.toLowerCase().includes('basic')
+            );
+            basicSalary = basicComponent ? basicComponent.amount : totalCTC * 0.40;
+
+            // Calculate deductions
+            const pfIncluded = document.querySelector('[data-field="pf-included"]').classList.contains('active');
+            const pfBase = Math.min(basicSalary, 180000);
+            const employeePF = pfIncluded ? pfBase * 0.12 : 0;
+
+            // Income tax calculation (simplified new regime)
+            const taxableIncome = Math.max(0, grossSalary - employeePF - 75000);
+            let incomeTax = calculateTaxAmount(taxableIncome, 'new') * 1.04;
+
+            const totalDeductions = employeePF + professionalTax + incomeTax;
+            const takeHomeSalary = grossSalary - totalDeductions;
+
+            // Display results
+            displaySalaryBreakdown(totalCTC, components, grossSalary);
+            displaySalaryDeductions(employeePF, professionalTax, incomeTax, totalDeductions);
+            
+            document.getElementById('monthly-take-home').textContent = formatCurrency(takeHomeSalary / 12);
+            document.getElementById('annual-take-home').textContent = formatCurrency(takeHomeSalary);
+            
+            document.getElementById('salary-results').classList.add('show');
+        }
+
+        function displaySalaryBreakdown(totalCTC, components, gross) {
+            const breakdown = document.getElementById('salary-breakdown');
+            let html = `
+                <div class="result-item">
+                    <span class="result-label">Total CTC:</span>
+                    <span class="result-value">${formatCurrency(totalCTC)}</span>
+                </div>
+            `;
+            
+            components.forEach(comp => {
+                html += `
+                    <div class="result-item">
+                        <span class="result-label">${comp.name}:</span>
+                        <span class="result-value">${formatCurrency(comp.amount)}</span>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="result-item">
+                    <span class="result-label">Gross Salary:</span>
+                    <span class="result-value">${formatCurrency(gross)}</span>
+                </div>
+            `;
+            
+            breakdown.innerHTML = html;
+        }
+
+        function displaySalaryDeductions(pf, profTax, incomeTax, total) {
+            const deductions = document.getElementById('salary-deductions');
+            deductions.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">Employee PF (12%):</span>
+                    <span class="result-value negative">${formatCurrency(pf)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Professional Tax:</span>
+                    <span class="result-value negative">${formatCurrency(profTax)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Income Tax (New Regime):</span>
+                    <span class="result-value negative">${formatCurrency(incomeTax)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Deductions:</span>
+                    <span class="result-value negative">${formatCurrency(total)}</span>
+                </div>
+            `;
+        }
+
+        // Gratuity Calculator
+        function showGratuityTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.gratuity-tab').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.projection-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-gratuity').classList.remove('hidden');
+            event.target.classList.add('active');
+        }
+
+        function calculateCurrentGratuity() {
+            const currentSalary = parseFloat(document.getElementById('current-salary').value) || 0;
+            const serviceYears = parseFloat(document.getElementById('service-years').value) || 0;
+
+            if (currentSalary <= 0 || serviceYears < 5) {
+                alert('Please enter valid salary and service years (minimum 5 years)');
+                return;
+            }
+
+            // Gratuity formula: (15 × Last Salary × Years of Service) ÷ 26
+            const annualSalary = currentSalary * 12;
+            let gratuityAmount = (15 * annualSalary * serviceYears) / 26;
+            
+            // Cap at 20 lakhs
+            gratuityAmount = Math.min(gratuityAmount, 2000000);
+
+            document.getElementById('current-gratuity-amount').textContent = formatCurrency(gratuityAmount);
+            document.getElementById('current-gratuity-results').classList.add('show');
+        }
+
+        function calculateGratuityProjection() {
+            const currentAge = parseInt(document.getElementById('proj-current-age').value) || 0;
+            const retirementAge = parseInt(document.getElementById('proj-retirement-age').value) || 60;
+            const currentSalary = parseFloat(document.getElementById('proj-current-salary').value) || 0;
+            const currentServiceYears = parseFloat(document.getElementById('proj-service-years').value) || 0;
+            const annualHike = parseFloat(document.getElementById('annual-hike').value) || 8;
+
+            if (currentAge <= 0 || currentSalary <= 0 || currentAge >= retirementAge) {
+                alert('Please enter valid details');
+                return;
+            }
+
+            const yearsToRetirement = retirementAge - currentAge;
+            const tableBody = document.querySelector('#projection-table tbody');
+            tableBody.innerHTML = '';
+
+            let salary = currentSalary * 12; // Annual salary
+            let serviceYears = currentServiceYears;
+
+            for (let year = 1; year <= yearsToRetirement; year++) {
+                const age = currentAge + year;
+                serviceYears += 1;
+                
+                // Apply annual hike
+                salary *= (1 + annualHike / 100);
+                
+                // Calculate gratuity
+                let gratuity = (15 * salary * serviceYears) / 26;
+                gratuity = Math.min(gratuity, 2000000); // Cap at 20 lakhs
+
+                const row = tableBody.insertRow();
+                row.innerHTML = `
+                    <td>${new Date().getFullYear() + year}</td>
+                    <td>${age}</td>
+                    <td>${serviceYears.toFixed(1)}</td>
+                    <td>${formatCurrency(salary)}</td>
+                    <td>${formatCurrency(gratuity)}</td>
+                `;
+            }
+
+            // Update summary
+            const finalGratuity = Math.min((15 * salary * (currentServiceYears + yearsToRetirement)) / 26, 2000000);
+            document.getElementById('projection-summary').innerHTML = `
+                <p><strong>Years to Retirement:</strong> ${yearsToRetirement} years</p>
+                <p><strong>Final Salary:</strong> ${formatCurrency(salary)}</p>
+                <p><strong>Total Service:</strong> ${(currentServiceYears + yearsToRetirement).toFixed(1)} years</p>
+                <p><strong>Projected Gratuity:</strong> ${formatCurrency(finalGratuity)}</p>
+            `;
+
+            document.getElementById('projection-results').classList.add('show');
+        }
+
+        // Mutual Fund Calculator
+        function toggleInvestmentFields() {
+            const type = document.getElementById('investment-type').value;
+            const sipGroup = document.getElementById('sip-amount-group');
+            const lumpSumGroup = document.getElementById('lumpsum-amount-group');
+
+            if (type === 'sip') {
+                sipGroup.classList.remove('hidden');
+                lumpSumGroup.classList.add('hidden');
+            } else {
+                sipGroup.classList.add('hidden');
+                lumpSumGroup.classList.remove('hidden');
+            }
+        }
+
+        function calculateMutualFund() {
+            const investmentType = document.getElementById('investment-type').value;
+            const period = parseInt(document.getElementById('investment-period').value) || 0;
+            const returnRate = parseFloat(document.getElementById('expected-return').value) || 12;
+
+            if (period <= 0) {
+                alert('Please enter valid investment period');
+                return;
+            }
+
+            let totalInvestment, maturityValue, totalGains;
+
+            if (investmentType === 'sip') {
+                const monthlyAmount = parseFloat(document.getElementById('sip-amount').value) || 0;
+                if (monthlyAmount <= 0) {
+                    alert('Please enter valid SIP amount');
+                    return;
+                }
+
+                totalInvestment = monthlyAmount * period * 12;
+                const monthlyRate = returnRate / 12 / 100;
+                const months = period * 12;
+                
+                // SIP formula: M = P × [((1 + r)^n - 1) / r] × (1 + r)
+                maturityValue = monthlyAmount * (((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate));
+            } else {
+                const lumpSumAmount = parseFloat(document.getElementById('lumpsum-amount').value) || 0;
+                if (lumpSumAmount <= 0) {
+                    alert('Please enter valid lump sum amount');
+                    return;
+                }
+
+                totalInvestment = lumpSumAmount;
+                // Compound interest formula: A = P(1 + r)^t
+                maturityValue = lumpSumAmount * Math.pow(1 + returnRate / 100, period);
+            }
+
+            totalGains = maturityValue - totalInvestment;
+
+            // Display results
+            displayMutualFundSummary(investmentType, period, returnRate);
+            displayMutualFundReturns(totalInvestment, maturityValue, totalGains, returnRate);
+
+            document.getElementById('total-investment').textContent = formatCurrency(totalInvestment);
+            document.getElementById('maturity-value').textContent = formatCurrency(maturityValue);
+            document.getElementById('total-gains').textContent = formatCurrency(totalGains);
+
+            document.getElementById('mutual-fund-results').classList.add('show');
+        }
+
+        function displayMutualFundSummary(type, period, rate) {
+            const summary = document.getElementById('investment-summary');
+            const amount = type === 'sip' ? 
+                document.getElementById('sip-amount').value : 
+                document.getElementById('lumpsum-amount').value;
+
+            summary.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">Investment Type:</span>
+                    <span class="result-value">${type.toUpperCase()}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">${type === 'sip' ? 'Monthly' : 'Lump Sum'} Amount:</span>
+                    <span class="result-value">${formatCurrency(amount)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Investment Period:</span>
+                    <span class="result-value">${period} years</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Expected Return:</span>
+                    <span class="result-value">${rate}% p.a.</span>
+                </div>
+            `;
+        }
+
+        function displayMutualFundReturns(investment, maturity, gains, rate) {
+            const returns = document.getElementById('returns-breakdown');
+            const cagr = ((Math.pow(maturity / investment, 1 / parseInt(document.getElementById('investment-period').value)) - 1) * 100).toFixed(2);
+
+            returns.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">Total Return:</span>
+                    <span class="result-value positive">${((gains / investment) * 100).toFixed(2)}%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">CAGR:</span>
+                    <span class="result-value positive">${cagr}%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Wealth Multiplier:</span>
+                    <span class="result-value positive">${(maturity / investment).toFixed(2)}x</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Power of Compounding:</span>
+                    <span class="result-value positive">${formatCurrency(gains)}</span>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
